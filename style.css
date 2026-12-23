@@ -1,0 +1,1175 @@
+
+/* =====================================
+   Minecraft オーバーワールド風 ToDo
+===================================== */
+
+* {
+    box-sizing: border-box;
+    image-rendering: pixelated;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    color: #ffffff;
+    font-family: "Courier New", monospace;
+
+    background-color: #75c9f5;
+
+    background-image:
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            transparent 65%,
+            #75a843 65%,
+            #75a843 100%
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(255,255,255,0.06) 0px,
+            rgba(255,255,255,0.06) 4px,
+            transparent 4px,
+            transparent 24px
+        );
+
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+
+/* =====================================
+   タイトル
+===================================== */
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    color: #ffffff;
+    font-size: 34px;
+
+    text-shadow:
+        3px 3px 0 #315b25,
+        5px 5px 0 #203b19;
+}
+
+header p {
+    color: #ffffff;
+    font-weight: bold;
+
+    text-shadow:
+        2px 2px 0 #315b25;
+}
+
+
+/* =====================================
+   ポイント表示
+===================================== */
+
+.points-panel {
+    background: #76502f;
+
+    border: 4px solid #4a321d;
+    border-top-color: #a77b4e;
+    border-left-color: #a77b4e;
+
+    border-radius: 0;
+
+    padding: 12px;
+    text-align: center;
+    margin-bottom: 15px;
+
+    box-shadow:
+        4px 4px 0 #382515;
+}
+
+#points {
+    color: #ffe66d;
+    font-weight: bold;
+    margin: 0;
+
+    text-shadow:
+        2px 2px 0 #49351c;
+}
+
+
+/* =====================================
+   画面切り替え
+===================================== */
+
+.navigation {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.navigation button {
+    flex: 1;
+    padding: 12px 5px;
+
+    background: #679c38;
+    color: white;
+
+    border: 3px solid #315b25;
+    border-top-color: #a5d66c;
+    border-left-color: #a5d66c;
+
+    border-radius: 0;
+
+    cursor: pointer;
+    font-weight: bold;
+    font-family: inherit;
+
+    box-shadow:
+        3px 3px 0 #29451d;
+
+    transition: transform 0.1s;
+}
+
+.navigation button:hover {
+    background: #80b84b;
+    transform: translateY(-2px);
+}
+
+.navigation button:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.navigation button:disabled {
+    background: #76502f;
+    color: #ffe66d;
+
+    border-color: #4a321d;
+    border-top-color: #a77b4e;
+    border-left-color: #a77b4e;
+
+    cursor: default;
+
+    box-shadow: none;
+}
+
+
+/* =====================================
+   プレイヤー情報
+===================================== */
+
+.player-panel {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    background: #76502f;
+
+    border: 4px solid #4a321d;
+    border-top-color: #a77b4e;
+    border-left-color: #a77b4e;
+
+    border-radius: 0;
+
+    padding: 20px;
+    margin-bottom: 20px;
+
+    box-shadow:
+        5px 5px 0 #382515;
+}
+
+.player-icon {
+    font-size: 60px;
+
+    background: #8b8b8b;
+
+    border: 4px solid #555555;
+
+    padding: 8px;
+}
+
+.player-info {
+    flex: 1;
+}
+
+.player-name {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0 0 5px;
+}
+
+#level {
+    color: #ffe66d;
+    font-weight: bold;
+    font-size: 20px;
+    margin: 5px 0;
+}
+
+.exp-title {
+    font-size: 12px;
+    color: #e4e4e4;
+    margin-bottom: 5px;
+}
+
+.exp-bar {
+    width: 100%;
+    height: 18px;
+
+    background: #303030;
+
+    border: 3px solid #222222;
+
+    border-radius: 0;
+    overflow: hidden;
+}
+
+#expFill {
+    width: 0%;
+    height: 100%;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #55c94b 0px,
+        #55c94b 12px,
+        #3da638 12px,
+        #3da638 16px
+    );
+
+    transition: width 0.3s;
+}
+
+#expText {
+    text-align: right;
+    font-size: 12px;
+    color: #e4e4e4;
+}
+
+
+/* =====================================
+   クエスト画面
+===================================== */
+
+.quest-panel {
+    background: #76502f;
+
+    border: 4px solid #4a321d;
+    border-top-color: #a77b4e;
+    border-left-color: #a77b4e;
+
+    border-radius: 0;
+
+    padding: 20px;
+
+    box-shadow:
+        5px 5px 0 #382515;
+}
+
+.quest-panel h2 {
+    color: #ffe66d;
+    text-align: center;
+
+    text-shadow:
+        2px 2px 0 #49351c;
+}
+
+
+/* =====================================
+   入力欄
+===================================== */
+
+.input-area {
+    display: flex;
+    gap: 10px;
+}
+
+#todoInput {
+    flex: 1;
+    min-width: 0;
+
+    padding: 12px;
+
+    border: 3px solid #333333;
+    border-top-color: #777777;
+    border-left-color: #777777;
+
+    border-radius: 0;
+
+    background: #eeeeee;
+    color: #222222;
+
+    font-size: 16px;
+    font-family: inherit;
+}
+
+#addButton {
+    padding: 10px 20px;
+
+    background: #679c38;
+    color: white;
+
+    border: 3px solid #315b25;
+    border-top-color: #a5d66c;
+    border-left-color: #a5d66c;
+
+    border-radius: 0;
+
+    cursor: pointer;
+    font-weight: bold;
+    font-family: inherit;
+}
+
+#addButton:hover {
+    background: #80b84b;
+}
+
+
+/* =====================================
+   メッセージ
+===================================== */
+
+#message,
+#clearMessage,
+#shopMessage,
+#collectionMessage {
+    text-align: center;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+#message {
+    color: #9eff8a;
+}
+
+#clearMessage {
+    color: #ffe66d;
+}
+
+
+/* =====================================
+   メッセージアニメーション
+===================================== */
+
+.show-message {
+    animation: messageAnimation 0.5s ease;
+}
+
+.clear-animation {
+    animation: clearAnimation 0.5s ease;
+}
+
+@keyframes messageAnimation {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes clearAnimation {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* =====================================
+   残り件数
+===================================== */
+
+#count {
+    color: #ffe66d;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   ToDoリスト
+===================================== */
+
+#todoList {
+    list-style: none;
+    padding: 0;
+}
+
+#todoList li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: #8b8b8b;
+
+    border: 3px solid #555555;
+    border-top-color: #bbbbbb;
+    border-left-color: #bbbbbb;
+
+    padding: 12px;
+    margin-bottom: 10px;
+
+    border-radius: 0;
+}
+
+.todo-text {
+    flex: 1;
+    overflow-wrap: anywhere;
+
+    color: #ffffff;
+    font-weight: bold;
+
+    text-shadow:
+        1px 1px 0 #333333;
+}
+
+
+/* =====================================
+   チェックボックス
+===================================== */
+
+#todoList input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+
+    accent-color: #55a83c;
+}
+
+
+/* =====================================
+   削除ボタン
+===================================== */
+
+.delete-button {
+    background: #b33b32;
+    color: white;
+
+    border: 3px solid #70251f;
+    border-top-color: #e36c60;
+    border-left-color: #e36c60;
+
+    border-radius: 0;
+
+    padding: 7px 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.delete-button:hover {
+    background: #d84a3e;
+}
+
+
+/* =====================================
+   ToDoがないとき
+===================================== */
+
+#emptyMessage {
+    text-align: center;
+    color: #eeeeee;
+}
+
+
+/* =====================================
+   ショップ
+===================================== */
+
+.shop-panel {
+    background: #76502f;
+
+    border: 4px solid #4a321d;
+    border-top-color: #a77b4e;
+    border-left-color: #a77b4e;
+
+    border-radius: 0;
+
+    padding: 20px;
+
+    box-shadow:
+        5px 5px 0 #382515;
+}
+
+.shop-panel h2 {
+    color: #ffe66d;
+    text-align: center;
+}
+
+.shop-panel > p {
+    text-align: center;
+    color: #ffffff;
+}
+
+#shopItems {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+
+/* =====================================
+   ショップの商品カード
+===================================== */
+
+.shop-item {
+    background: #8b8b8b;
+
+    border: 4px solid #555555;
+    border-top-color: #bbbbbb;
+    border-left-color: #bbbbbb;
+
+    border-radius: 0;
+
+    padding: 15px;
+    text-align: center;
+
+    box-shadow:
+        3px 3px 0 #333333;
+}
+
+.item-icon {
+    font-size: 40px;
+}
+
+.item-name {
+    font-weight: bold;
+    color: white;
+}
+
+.item-price {
+    color: #ffe66d;
+    font-weight: bold;
+}
+
+.buy-button {
+    background: #679c38;
+    color: white;
+
+    border: 3px solid #315b25;
+    border-top-color: #a5d66c;
+    border-left-color: #a5d66c;
+
+    border-radius: 0;
+
+    padding: 10px;
+    width: 100%;
+
+    cursor: pointer;
+    font-weight: bold;
+    font-family: inherit;
+}
+
+.buy-button:hover:not(:disabled) {
+    background: #80b84b;
+}
+
+.buy-button:disabled {
+    background: #555555;
+    color: #aaaaaa;
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   コレクションルーム
+===================================== */
+
+.collection-panel {
+    background: #76502f;
+
+    border: 4px solid #4a321d;
+    border-top-color: #a77b4e;
+    border-left-color: #a77b4e;
+
+    border-radius: 0;
+
+    padding: 20px;
+
+    box-shadow:
+        5px 5px 0 #382515;
+}
+
+.collection-panel h2 {
+    color: #ffe66d;
+    text-align: center;
+}
+
+.collection-panel > p {
+    text-align: center;
+    color: #ffffff;
+}
+
+
+/* =====================================
+   コレクション一覧
+===================================== */
+
+#collectionItems {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+
+/* =====================================
+   コレクションカード
+===================================== */
+
+.collection-item {
+    background: #8b8b8b;
+
+    border: 4px solid #555555;
+    border-top-color: #bbbbbb;
+    border-left-color: #bbbbbb;
+
+    border-radius: 0;
+
+    padding: 15px;
+    text-align: center;
+
+    box-shadow:
+        3px 3px 0 #333333;
+}
+
+.collection-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.collection-name {
+    font-weight: bold;
+    margin: 5px;
+}
+
+.collection-count {
+    color: #ffe66d;
+    font-weight: bold;
+    margin: 5px;
+}
+
+
+/* =====================================
+   未入手アイテム
+===================================== */
+
+.collection-unknown {
+    opacity: 0.5;
+    background: #444444;
+}
+
+
+/* =====================================
+   アイテムを使うボタン
+===================================== */
+
+.use-button {
+    background: #679c38;
+    color: white;
+
+    border: 3px solid #315b25;
+    border-top-color: #a5d66c;
+    border-left-color: #a5d66c;
+
+    border-radius: 0;
+
+    padding: 9px 15px;
+    width: 100%;
+    margin-top: 10px;
+
+    font-weight: bold;
+    font-family: inherit;
+
+    cursor: pointer;
+}
+
+.use-button:hover {
+    background: #80b84b;
+}
+
+.use-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   プロフィール画面
+===================================== */
+
+.profile-panel {
+    background: #76502f;
+
+    border: 4px solid #4a321d;
+    border-top-color: #a77b4e;
+    border-left-color: #a77b4e;
+
+    border-radius: 0;
+
+    padding: 20px;
+
+    box-shadow:
+        5px 5px 0 #382515;
+}
+
+.profile-panel h2 {
+    color: #ffe66d;
+    text-align: center;
+}
+
+.profile-icon {
+    text-align: center;
+    font-size: 75px;
+    margin: 20px 0;
+}
+
+
+/* =====================================
+   プレイヤー名
+===================================== */
+
+.profile-name-area {
+    text-align: center;
+
+    background: #8b8b8b;
+
+    border: 4px solid #555555;
+    border-top-color: #bbbbbb;
+    border-left-color: #bbbbbb;
+
+    border-radius: 0;
+
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.profile-label {
+    color: #eeeeee;
+    margin: 0 0 5px;
+}
+
+.profile-player-name {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffe66d;
+    margin: 5px 0 15px;
+}
+
+#nameInput {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 12px auto;
+    padding: 12px;
+
+    border: 3px solid #333333;
+    border-top-color: #777777;
+    border-left-color: #777777;
+
+    border-radius: 0;
+
+    background: #eeeeee;
+    color: #222222;
+
+    font-size: 16px;
+    text-align: center;
+    font-family: inherit;
+}
+
+
+/* =====================================
+   プロフィールのボタン
+===================================== */
+
+.profile-button {
+    background: #679c38;
+    color: white;
+
+    border: 3px solid #315b25;
+    border-top-color: #a5d66c;
+    border-left-color: #a5d66c;
+
+    border-radius: 0;
+
+    padding: 10px 18px;
+    margin: 5px;
+
+    cursor: pointer;
+    font-weight: bold;
+    font-family: inherit;
+}
+
+.profile-button:hover {
+    background: #80b84b;
+}
+
+.cancel-button {
+    background: #777777;
+    color: white;
+
+    border: 3px solid #444444;
+    border-top-color: #aaaaaa;
+    border-left-color: #aaaaaa;
+
+    border-radius: 0;
+
+    padding: 10px 18px;
+    margin: 5px;
+
+    cursor: pointer;
+    font-weight: bold;
+    font-family: inherit;
+}
+
+.cancel-button:hover {
+    background: #999999;
+}
+
+#nameMessage {
+    color: #b7ff9c;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+
+/* =====================================
+   プロフィールのステータス
+===================================== */
+
+.profile-status {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.profile-status-item {
+    background: #8b8b8b;
+
+    border: 4px solid #555555;
+    border-top-color: #bbbbbb;
+    border-left-color: #bbbbbb;
+
+    border-radius: 0;
+
+    padding: 15px;
+    text-align: center;
+
+    box-shadow:
+        3px 3px 0 #333333;
+}
+
+.profile-status-label {
+    color: #eeeeee;
+    margin: 0 0 10px;
+    font-weight: bold;
+}
+
+.profile-status-value {
+    color: #ffe66d;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   宝箱の開封演出
+===================================== */
+
+.treasure-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+
+    background: rgba(0, 0, 0, 0.85);
+
+    animation: treasureFadeIn 0.3s ease;
+}
+
+.treasure-window {
+    width: 90%;
+    max-width: 380px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    background: #76502f;
+
+    border: 5px solid #4a321d;
+    border-top-color: #c18b55;
+    border-left-color: #c18b55;
+
+    border-radius: 0;
+
+    box-shadow:
+        0 0 0 4px #382515,
+        0 0 30px #ffd700;
+
+    animation: treasureAppear 0.5s ease;
+}
+
+.treasure-window h2 {
+    color: #ffe66d;
+
+    text-shadow:
+        2px 2px 0 #49351c;
+}
+
+.treasure-icon {
+    font-size: 85px;
+    display: block;
+    margin: 15px 0;
+}
+
+.treasure-shaking {
+    animation: treasureShake 0.12s infinite;
+}
+
+.treasure-light {
+    animation: treasureLight 0.6s ease;
+}
+
+.treasure-result {
+    font-size: 23px;
+    font-weight: bold;
+    color: #ffe66d;
+
+    margin: 20px 0;
+
+    overflow-wrap: anywhere;
+
+    animation: treasureResult 0.5s ease;
+}
+
+
+/* =====================================
+   レアアイテム専用演出
+===================================== */
+
+.treasure-rare {
+    border-color: #ff65e5;
+
+    box-shadow:
+        0 0 20px #ff65e5,
+        0 0 45px #ffd700,
+        0 0 70px #6c5ce7;
+
+    animation: rainbowGlow 1s infinite alternate;
+}
+
+.treasure-rare .treasure-result {
+    color: #ffdcff;
+
+    text-shadow:
+        0 0 8px #ff65e5,
+        0 0 15px #ffd700;
+}
+
+.treasure-close-button {
+    padding: 12px 30px;
+
+    color: white;
+    background: #679c38;
+
+    border: 3px solid #315b25;
+    border-top-color: #a5d66c;
+    border-left-color: #a5d66c;
+
+    border-radius: 0;
+
+    font-weight: bold;
+    font-family: inherit;
+
+    cursor: pointer;
+}
+
+.treasure-close-button:hover {
+    background: #80b84b;
+}
+
+.treasure-close-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   宝箱アニメーション
+===================================== */
+
+@keyframes treasureFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes treasureAppear {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes treasureShake {
+    0% {
+        transform: rotate(-8deg);
+    }
+
+    50% {
+        transform: rotate(8deg);
+    }
+
+    100% {
+        transform: rotate(-8deg);
+    }
+}
+
+@keyframes treasureLight {
+    0% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    50% {
+        transform: scale(1.5);
+        filter: brightness(3);
+    }
+
+    100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
+
+@keyframes treasureResult {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes rainbowGlow {
+    from {
+        filter: hue-rotate(0deg);
+    }
+
+    to {
+        filter: hue-rotate(180deg);
+    }
+}
+
+
+/* =====================================
+   スマートフォン対応
+===================================== */
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .navigation {
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+
+    .navigation button {
+        font-size: 12px;
+        padding: 10px 3px;
+        min-width: 40%;
+    }
+
+    .player-panel {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .player-icon {
+        font-size: 45px;
+    }
+
+    #shopItems,
+    #collectionItems {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .shop-item,
+    .collection-item {
+        padding: 10px;
+    }
+
+    .item-icon,
+    .collection-icon {
+        font-size: 32px;
+    }
+
+    .profile-status {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .profile-status-item {
+        padding: 10px;
+    }
+
+    .profile-status-value {
+        font-size: 17px;
+    }
+
+    .profile-panel {
+        padding: 12px;
+    }
+
+    .treasure-window {
+        padding: 18px;
+    }
+
+    .treasure-icon {
+        font-size: 70px;
+    }
+
+    .treasure-result {
+        font-size: 19px;
+    }
+}

@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ゲーム風ToDoアプリ</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>⚔️ QUEST ToDo ⚔️</h1>
+            <p>毎日のクエストをクリアしよう！</p>
+        </header>
+
+        <!-- 所持ポイント -->
+        <div class="points-panel">
+            <p id="points">⭐ 所持ポイント：0 pt</p>
+        </div>
+
+        <!-- 画面切り替えボタン -->
+        <nav class="navigation">
+            <button id="homeButton" disabled>🏠 ホーム</button>
+            <button id="shopButton">🛒 ショップ</button>
+            <button id="collectionButton">🏆 コレクション</button>
+            <button id="profileButton">👤 プロフィール</button>
+        </nav>
+
+        <!-- ホーム画面 -->
+        <main id="homeScreen">
+
+            <!-- プレイヤー情報 -->
+            <section class="player-panel">
+
+                <div class="player-icon">🧙</div>
+
+                <div class="player-info">
+
+                    <p class="player-name" id="homePlayerName">冒険者</p>
+
+                    <p id="level">LEVEL 1</p>
+
+                    <p class="exp-title">NEXT LEVEL</p>
+
+                    <div class="exp-bar">
+                        <div id="expFill"></div>
+                    </div>
+
+                    <p id="expText">0 / 100 EXP</p>
+
+                </div>
+
+            </section>
+
+            <!-- クエスト画面 -->
+            <section class="quest-panel">
+
+                <h2>📜 クエストボード</h2>
+
+                <div class="input-area">
+
+                    <input
+                        type="text"
+                        id="todoInput"
+                        placeholder="新しいクエストを入力..."
+                    >
+
+                    <button id="addButton">追加</button>
+
+                </div>
+
+                <p id="message"></p>
+
+                <p id="clearMessage"></p>
+
+                <p id="count">残り 0 件</p>
+
+                <ul id="todoList"></ul>
+
+                <p id="emptyMessage">
+                    クエストはありません！
+                </p>
+
+            </section>
+
+        </main>
+
+        <!-- ショップ画面 -->
+        <main id="shopScreen" style="display: none;">
+
+            <section class="shop-panel">
+
+                <h2>🛒 アイテムショップ</h2>
+
+                <p>ポイントを使ってアイテムを交換しよう！</p>
+
+                <div id="shopItems"></div>
+
+                <p id="shopMessage"></p>
+
+            </section>
+
+        </main>
+
+        <!-- コレクション画面 -->
+        <main id="collectionScreen" style="display: none;">
+
+            <section class="collection-panel">
+
+                <h2>🏆 コレクションルーム</h2>
+
+                <p>手に入れたアイテムを確認しよう！</p>
+
+                <div id="collectionItems"></div>
+
+                <p id="collectionMessage"></p>
+
+            </section>
+
+        </main>
+
+        <!-- プロフィール画面 -->
+        <main id="profileScreen" style="display: none;">
+
+            <section class="profile-panel">
+
+                <h2>👤 プレイヤープロフィール</h2>
+
+                <div class="profile-icon">🧙</div>
+
+                <!-- プレイヤー名 -->
+                <div class="profile-name-area">
+
+                    <p class="profile-label">プレイヤー名</p>
+
+                    <p id="profilePlayerName" class="profile-player-name">
+                        冒険者
+                    </p>
+
+                    <button id="editNameButton" class="profile-button">
+                        名前を変更
+                    </button>
+
+                    <div id="nameEditArea" style="display: none;">
+
+                        <input
+                            type="text"
+                            id="nameInput"
+                            maxlength="20"
+                            placeholder="新しい名前を入力..."
+                        >
+
+                        <button id="saveNameButton" class="profile-button">
+                            保存
+                        </button>
+
+                        <button id="cancelNameButton" class="cancel-button">
+                            キャンセル
+                        </button>
+
+                    </div>
+
+                    <p id="nameMessage"></p>
+
+                </div>
+
+                <div class="profile-status">
+
+                    <div class="profile-status-item">
+                        <p class="profile-status-label">⭐ レベル</p>
+                        <p id="profileLevel" class="profile-status-value">
+                            LEVEL 1
+                        </p>
+                    </div>
+
+                    <div class="profile-status-item">
+                        <p class="profile-status-label">❤️ HP</p>
+                        <p id="profileHP" class="profile-status-value">
+                            100 / 100
+                        </p>
+                    </div>
+
+                    <div class="profile-status-item">
+                        <p class="profile-status-label">⚔️ 攻撃力</p>
+                        <p id="profileAttack" class="profile-status-value">
+                            10
+                        </p>
+                    </div>
+
+                    <div class="profile-status-item">
+                        <p class="profile-status-label">✨ 経験値</p>
+                        <p id="profileExp" class="profile-status-value">
+                            0 EXP
+                        </p>
+                    </div>
+
+                    <div class="profile-status-item">
+                        <p class="profile-status-label">💰 所持ポイント</p>
+                        <p id="profilePoints" class="profile-status-value">
+                            0 pt
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
